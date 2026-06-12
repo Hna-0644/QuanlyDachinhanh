@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Cafe Chain</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+
+    <a href="branches.html">Chi nhánh</a>
+
+    <a href="platforms.html">Nền tảng</a>
+
+    <a href="sync.html">Đồng bộ</a>
+
+    <a href="orders.html">Đơn hàng</a>
+
+    <a href="products.html">Sản phẩm</a>
+
+    <a href="reports.html">Báo cáo</a>
+
+    <a href="users.html">Người dùng</a>
+
+</div>
+
+<div class="content">
+
+    <h1>Tổng quan hệ thống</h1>
+
+    <div class="row">
+
+        <div class="col">
+            <div class="card">
+                <h3>120.000.000đ</h3>
+                <p>Tổng doanh thu</p>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card">
+                <h3>2.345</h3>
+                <p>Đơn hàng</p>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card">
+                <h3>3</h3>
+                <p>Chi nhánh</p>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card">
+                <h3>2</h3>
+                <p>Nền tảng</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Doanh thu theo chi nhánh</h3>
+
+        <canvas id="chart"></canvas>
+
+    </div>
+
+</div>
+
+<script>
+
+new Chart(document.getElementById("chart"),{
+
+    type:"bar",
+
+    data:{
+
+        labels:["CN1","CN2","CN3"],
+
+        datasets:[{
+
+            label:"Triệu đồng",
+
+            data:[50,35,35]
+
+        }]
+
+    }
+
+});
+
+</script>
+
+</body>
+<div class="row">
+
+    <div class="col">
+
+        <div class="card">
+
+            <h3>Doanh thu theo nền tảng</h3>
+
+            <canvas id="platformChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+</html>
+<script>
+
+new Chart(document.getElementById("platformChart"),{
+
+    type:"pie",
+
+    data:{
+
+        labels:["Sapo","KiotViet"],
+
+        datasets:[{
+
+            data:[70,30]
+
+        }]
+
+    }
+
+});
+
+</script>
