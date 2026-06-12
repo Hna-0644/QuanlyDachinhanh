@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Quản lý doanh thu</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {background:#f4f6f9;}
+.sidebar {height:100vh;background:#0d1b2a;color:white;position:fixed;width:250px;}
+.sidebar a {color:white;text-decoration:none;display:block;padding:12px 20px;}
+.sidebar a:hover {background:#1b263b;}
+.content {margin-left:250px;padding:20px;}
+.card-summary {border:none;border-radius:15px;}
+</style>
+</head>
+<body>
+<div class="sidebar">
+    <h3 class="p-3">☕ Cafe Chain</h3>
+    <a href="#">Dashboard</a>
+    <a href="#">Chi nhánh</a>
+    <a href="#">Nền tảng kết nối</a>
+    <a href="#">Đồng bộ dữ liệu</a>
+    <a href="#">Đơn hàng</a>
+    <a href="#">Sản phẩm</a>
+    <a href="#">Báo cáo doanh thu</a>
+    <a href="#">Người dùng</a>
+</div>
+
+<div class="content">
+    <div class="d-flex justify-content-between mb-4">
+        <h2>Dashboard Tổng quan</h2>
+        <span>Admin</span>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card card-summary p-3">
+                <h6>Tổng doanh thu</h6>
+                <h3>120.000.000 đ</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-summary p-3">
+                <h6>Tổng đơn hàng</h6>
+                <h3>2.345</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-summary p-3">
+                <h6>Chi nhánh</h6>
+                <h3>3</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card card-summary p-3">
+                <h6>Nền tảng</h6>
+                <h3>2</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            Doanh thu theo chi nhánh
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Chi nhánh</th>
+                        <th>Nền tảng</th>
+                        <th>Doanh thu</th>
+                        <th>Đơn hàng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Chi nhánh 1</td>
+                        <td>Sapo + KiotViet</td>
+                        <td>50.250.000 đ</td>
+                        <td>980</td>
+                    </tr>
+                    <tr>
+                        <td>Chi nhánh 2</td>
+                        <td>Sapo</td>
+                        <td>35.800.000 đ</td>
+                        <td>720</td>
+                    </tr>
+                    <tr>
+                        <td>Chi nhánh 3</td>
+                        <td>KiotViet</td>
+                        <td>33.950.000 đ</td>
+                        <td>645</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            Chức năng dự kiến
+        </div>
+        <div class="card-body">
+            <ul>
+                <li>Quản lý chi nhánh</li>
+                <li>Kết nối Sapo / KiotViet</li>
+                <li>Đồng bộ đơn hàng tự động</li>
+                <li>Thống kê doanh thu</li>
+                <li>Xuất báo cáo Excel / PDF</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
