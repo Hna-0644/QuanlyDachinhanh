@@ -2,7 +2,43 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-panel">
+    <div class="hero-copy">
+        <span class="eyebrow">Cafe Chain Dashboard</span>
+        <h1>Quản lý chuỗi cafe hiện đại</h1>
+        <p>Đã sẵn sàng để kiểm soát chi nhánh, đơn hàng và báo cáo trong một giao diện thanh lịch.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary me-3" asp-controller="Dashboard" asp-action="Index">Xem Dashboard</a>
+            <a class="btn btn-secondary" asp-controller="Home" asp-action="Privacy">Chính sách</a>
+        </div>
+    </div>
+    <div class="hero-cards">
+        <article class="card stat-card pulse">
+            <h2>24</h2>
+            <p>Chi nhánh</p>
+        </article>
+        <article class="card stat-card pulse delay-1">
+            <h2>1.2K</h2>
+            <p>Đơn hàng hôm nay</p>
+        </article>
+        <article class="card stat-card pulse delay-2">
+            <h2>98%</h2>
+            <p>Mức hài lòng</p>
+        </article>
+    </div>
+</section>
+
+<section class="summary-grid">
+    <article class="card">
+        <h3>Tổng quan nhanh</h3>
+        <p>Giao diện được thiết kế lại với tông xám chủ đạo, cấu trúc rõ ràng và hiệu ứng chuyển động nhẹ nhàng giúp trải nghiệm trực quan hơn.</p>
+    </article>
+    <article class="card">
+        <h3>Hiệu suất</h3>
+        <p>Tối ưu cho desktop và mobile, hiển thị Dashboard nhanh chóng với layout dễ đọc và các vùng tương tác thân thiện.</p>
+    </article>
+    <article class="card">
+        <h3>An toàn</h3>
+        <p>Hỗ trợ HTTPS, phân quyền và mở rộng cho các tính năng bảo mật trong tương lai.</p>
+    </article>
+</section>

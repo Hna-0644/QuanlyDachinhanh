@@ -1,0 +1,69 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Tổng quan hệ thống</h1>
+
+<div class="row">
+
+    <div class="col">
+        <div class="card">
+            <h3>120.000.000đ</h3>
+            <p>Tổng doanh thu</p>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card">
+            <h3>2.345</h3>
+            <p>Đơn hàng</p>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card">
+            <h3>3</h3>
+            <p>Chi nhánh</p>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card">
+            <h3>2</h3>
+            <p>Nền tảng</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <h3>Doanh thu theo chi nhánh</h3>
+    <canvas id="chart"></canvas>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <h3>Doanh thu theo nền tảng</h3>
+            <canvas id="platformChart"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        new Chart(document.getElementById("chart"),{
+            type: "bar",
+            data: {
+                labels: ["CN1","CN2","CN3"],
+                datasets: [{ label: "Triệu đồng", data: [50,35,35] }]
+            }
+        });
+
+        new Chart(document.getElementById("platformChart"),{
+            type: "pie",
+            data: { labels: ["Sapo","KiotViet"], datasets: [{ data: [70,30] }] }
+        });
+    </script>
+}
