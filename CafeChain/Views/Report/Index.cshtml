@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "Báo cáo";
+    var reportData = ViewData["ReportData"] as Dictionary<string, object>;
+}
+
+<h1>Báo cáo doanh thu</h1>
+
+@if (ViewData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@ViewData["ErrorMessage"]</div>
+}
+else if (reportData != null)
+{
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng doanh thu</h5>
+                    <p class="card-text" style="font-size: 24px; font-weight: bold;">
+                        @((reportData["TotalRevenue"] as decimal?).GetValueOrDefault().ToString("N0")) đ
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng đơn hàng</h5>
+                    <p class="card-text" style="font-size: 24px; font-weight: bold;">
+                        @((reportData["TotalOrders"] as int?).GetValueOrDefault())
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h4>Doanh thu theo chi nhánh</h4>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Chi nhánh</th>
+                        <th>Doanh thu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        var branchRevenue = reportData["BranchRevenue"] as List<(string, decimal)>;
+                        if (branchRevenue != null)
+                        {
+                            foreach (var item in branchRevenue)
+                            {
+                                <tr>
+                                    <td>@item.Item1</td>
+                                    <td>@item.Item2.ToString("N0") đ</td>
+                                </tr>
+                            }
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <h4>Doanh thu theo phương thức thanh toán</h4>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Phương thức</th>
+                        <th>Doanh thu</th>
+                        <th>Số đơn</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        var paymentRevenue = reportData["PaymentRevenue"] as List<(string, decimal, int)>;
+                        if (paymentRevenue != null)
+                        {
+                            foreach (var item in paymentRevenue)
+                            {
+                                <tr>
+                                    <td>@item.Item1</td>
+                                    <td>@item.Item2.ToString("N0") đ</td>
+                                    <td>@item.Item3</td>
+                                </tr>
+                            }
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+

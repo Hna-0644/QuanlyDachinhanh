@@ -1005,4 +1005,84 @@ CREATE TABLE RolePermissions
     FOREIGN KEY (PermissionId)
     REFERENCES Permissions(PermissionId)
 );
+--Bàn 
+CREATE TABLE Areas
+(
+    AreaId INT PRIMARY KEY IDENTITY(1,1),
 
+    AreaName NVARCHAR(50) NOT NULL,
+
+    BranchId INT NOT NULL,
+
+    Status BIT DEFAULT 1,
+
+    FOREIGN KEY (BranchId)
+    REFERENCES Branches(BranchId)
+);
+
+CREATE TABLE CafeTables
+(
+    TableId INT PRIMARY KEY IDENTITY(1,1),
+
+    AreaId INT NOT NULL,
+
+    TableName NVARCHAR(50) NOT NULL,
+
+    Capacity INT DEFAULT 4,
+
+    Status NVARCHAR(50) DEFAULT N'Trống',
+
+    FOREIGN KEY (AreaId)
+    REFERENCES Areas(AreaId)
+);
+
+
+CREATE TABLE RevenueImports
+(
+    RevenueImportId INT PRIMARY KEY IDENTITY(1,1),
+
+    BranchId INT,
+
+    RevenueDate DATE,
+
+    TotalOrders INT,
+
+    TotalItems INT,
+
+    TotalAmount DECIMAL(18,2),
+
+    DiscountAmount DECIMAL(18,2),
+
+    ActualRevenue DECIMAL(18,2),
+
+    ImportedBy NVARCHAR(100),
+
+    ImportTime DATETIME DEFAULT GETDATE(),
+
+    Source NVARCHAR(50)
+);
+
+INSERT INTO RevenueImports
+(
+    BranchId,
+    RevenueDate,
+    TotalOrders,
+    TotalItems,
+    TotalAmount,
+    DiscountAmount,
+    ActualRevenue,
+    ImportedBy,
+    Source
+)
+VALUES
+(
+    1,
+    '2026-06-16',
+    29,
+    45,
+    1253000,
+    12500,
+    1240500,
+    N'VThanh',
+    N'Sapo'
+);

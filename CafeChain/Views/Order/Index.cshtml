@@ -1,0 +1,44 @@
+@model IEnumerable<CafeChain.Models.Order>
+
+@{
+    ViewData["Title"] = "Đơn hàng";
+}
+
+<h1>Đơn hàng</h1>
+
+@if (ViewData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@ViewData["ErrorMessage"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Chi nhánh</th>
+            <th>Nền tảng</th>
+            <th>Ngày đặt</th>
+            <th>Tổng tiền</th>
+            <th>Chiết khấu</th>
+            <th>Thanh toán</th>
+            <th>Trạng thái</th>
+            <th>Phương thức thanh toán</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.OrderId</td>
+                <td>@order.BranchName</td>
+                <td>@order.PlatformName</td>
+                <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@order.TotalAmount.ToString("N0") đ</td>
+                <td>@order.DiscountAmount.ToString("N0") đ</td>
+                <td>@order.FinalAmount.ToString("N0") đ</td>
+                <td>@order.OrderStatus</td>
+                <td>@order.PaymentMethod</td>
+            </tr>
+        }
+    </tbody>
+</table>
