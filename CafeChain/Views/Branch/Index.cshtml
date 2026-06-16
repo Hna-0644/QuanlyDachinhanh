@@ -1,0 +1,73 @@
+@model IEnumerable<CafeChain.Models.Branch>
+
+@{
+    ViewData["Title"] = "Chi nhánh";
+}
+
+<h1>Chi nhánh</h1>
+
+@if (ViewData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@ViewData["ErrorMessage"]</div>
+}
+
+@if (ViewData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@ViewData["SuccessMessage"]</div>
+}
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5>Thêm chi nhánh mới</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Tên chi nhánh</label>
+                    <input type="text" name="branchName" class="form-control" required />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Địa chỉ</label>
+                    <input type="text" name="address" class="form-control" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Điện thoại</label>
+                    <input type="text" name="phone" class="form-control" />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Thêm chi nhánh</button>
+        </form>
+    </div>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên chi nhánh</th>
+            <th>Địa chỉ</th>
+            <th>Điện thoại</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var branch in Model)
+        {
+            <tr>
+                <td>@branch.BranchId</td>
+                <td>@branch.BranchName</td>
+                <td>@branch.Address</td>
+                <td>@branch.Phone</td>
+                <td>@(branch.Status ? "Hoạt động" : "Không hoạt động")</td>
+                <td>
+                    <form asp-action="Delete" method="post" style="display:inline-block;">
+                        <input type="hidden" name="id" value="@branch.BranchId" />
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có muốn xóa chi nhánh này không?');">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

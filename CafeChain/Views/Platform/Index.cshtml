@@ -1,0 +1,130 @@
+@model IEnumerable<CafeChain.Models.Platform>
+
+@{
+    ViewData["Title"] = "Nền tảng";
+    var branches = ViewData["Branches"] as List<CafeChain.Models.Branch>;
+}
+
+<h1>Nền tảng bán hàng</h1>
+
+@if (ViewData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@ViewData["ErrorMessage"]</div>
+}
+
+@if (ViewData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@ViewData["SuccessMessage"]</div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Thêm nền tảng</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Chi nhánh</label>
+                        <select class="form-control" name="branchId" required>
+                            <option value="">-- Chọn chi nhánh --</option>
+                            @if (branches != null)
+                            {
+                                foreach (var branch in branches)
+                                {
+                                    <option value="@branch.BranchId">@branch.BranchName</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tên nền tảng</label>
+                        <input type="text" name="platformName" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Thêm nền tảng</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Nhập dữ liệu</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Upload" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Chi nhánh</label>
+                        <select class="form-control" name="branchId" required>
+                            <option value="">-- Chọn chi nhánh --</option>
+                            @if (branches != null)
+                            {
+                                foreach (var branch in branches)
+                                {
+                                    <option value="@branch.BranchId">@branch.BranchName</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nền tảng</label>
+                        <select class="form-control" name="platformId" required>
+                            <option value="">-- Chọn nền tảng --</option>
+                            @foreach (var platform in Model)
+                            {
+                                <option value="@platform.PlatformId">@platform.PlatformName (@platform.BranchName)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Chọn file Excel (.xlsx)</label>
+                        <input type="file" class="form-control" name="file" accept=".xlsx" required />
+                    </div>
+                    <button type="submit" class="btn btn-success">Nhập dữ liệu</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Danh sách nền tảng</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên nền tảng</th>
+                            <th>Chi nhánh</th>
+                            <th>Trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var platform in Model)
+                        {
+                            <tr>
+                                <td>@platform.PlatformId</td>
+                                <td>@platform.PlatformName</td>
+                                <td>@platform.BranchName</td>
+                                <td>@(platform.IsActive ? "Hoạt động" : "Không hoạt động")</td>
+                                <td>
+                                    <form asp-action="Delete" method="post" style="display:inline-block;">
+                                        <input type="hidden" name="id" value="@platform.PlatformId" />
+                                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có muốn xóa nền tảng này không?');">Xóa</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

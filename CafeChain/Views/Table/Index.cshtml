@@ -1,0 +1,158 @@
+@model CafeChain.Models.CafeTableIndexViewModel
+
+@{
+    ViewData["Title"] = "Bàn";
+    var branch = Model.Branches.FirstOrDefault(b => b.BranchId == Model.SelectedBranchId);
+}
+
+<h1>Quản lý bàn</h1>
+
+@if (ViewData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@ViewData["ErrorMessage"]</div>
+}
+
+@if (ViewData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@ViewData["SuccessMessage"]</div>
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Chọn chi nhánh</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Index" method="get">
+                    <div class="mb-3">
+                        <label class="form-label">Chi nhánh</label>
+                        <select class="form-control" name="branchId" onchange="this.form.submit()">
+                            @foreach (var item in Model.Branches)
+                            {
+                                <option value="@item.BranchId" selected="@(item.BranchId == Model.SelectedBranchId ? "selected" : null)">@item.BranchName</option>
+                            }
+                        </select>
+                    </div>
+                </form>
+
+                <div>
+                    <strong>Chi nhánh:</strong> @branch?.BranchName
+                </div>
+                <div>
+                    <strong>Số bàn:</strong> @Model.Tables.Count
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Thêm bàn mới</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <input type="hidden" name="branchId" value="@Model.SelectedBranchId" />
+                    <div class="mb-3">
+                        <label class="form-label">Khu vực</label>
+                        <select class="form-control" name="zone" required>
+                            <option value="">-- Chọn khu vực --</option>
+                            <option value="A">Khu A</option>
+                            <option value="B">Khu B</option>
+                            <option value="HL1">Hành Lang 1</option>
+                            <option value="HL2">Hành Lang 2</option>
+                            <option value="TRA">Bàn Trà</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sức chứa</label>
+                        <input type="number" name="capacity" class="form-control" min="1" value="4" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tạo bàn</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Tóm tắt</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Chi nhánh:</strong> @branch?.BranchName</p>
+                <p><strong>Số bàn:</strong> @Model.Tables.Count</p>
+                <p><strong>Khu hiện tại:</strong> @Model.SelectedZone</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Chọn khu vực</h5>
+            </div>
+            <div class="card-body">
+                <div class="btn-group mb-3" role="group">
+                    @foreach (var zoneName in new[] { "A", "B", "HL1", "HL2", "TRA" })
+                    {
+                        var label = zoneName == "A" ? "Khu A" : zoneName == "B" ? "Khu B" : zoneName == "HL1" ? "HL1" : zoneName == "HL2" ? "HL2" : "Trà";
+                        var cssClass = zoneName == Model.SelectedZone ? "btn btn-primary" : "btn btn-outline-primary";
+                        <a class="@cssClass" href="@Url.Action("Index", new { branchId = Model.SelectedBranchId, zone = zoneName })">@label</a>
+                    }
+                </div>
+                <div class="zone-summary">
+                    @{
+                        var zoneCount = Model.Zones.TryGetValue(Model.SelectedZone, out var zoneTablesCount) ? zoneTablesCount.Count : 0;
+                    }
+                    <strong>Bàn trong khu:</strong> @zoneCount
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>@(Model.SelectedZone == "A" ? "KHU A" : Model.SelectedZone == "B" ? "KHU B" : Model.SelectedZone == "HL1" ? "HÀNH LANG 1" : Model.SelectedZone == "HL2" ? "HÀNH LANG 2" : "BÀN TRÀ")</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-layout">
+                    @{
+                        var selectedZoneTables = Model.Zones.TryGetValue(Model.SelectedZone, out var selectedZoneTablesTemp) ? selectedZoneTablesTemp : new List<CafeChain.Models.CafeTable>();
+                    }
+                    @if (selectedZoneTables.Any())
+                    {
+                        <div class="table-grid">
+                            @foreach (var table in selectedZoneTables)
+                            {
+                                var occupiedClass = table.Status?.Contains("Có người", StringComparison.OrdinalIgnoreCase) == true ? "occupied" : string.Empty;
+                                <div class="table-cell">
+                                    <div class="table-box @occupiedClass">
+                                        <div class="table-name">@table.TableName</div>
+                                        <div class="table-status">@table.Status</div>
+                                        <div class="table-capacity">Sức chứa: @table.Capacity</div>
+                                        <div class="table-actions">
+                                            <form asp-action="Delete" method="post" style="display:inline-block;">
+                                                <input type="hidden" name="id" value="@table.TableId" />
+                                                <input type="hidden" name="branchId" value="@Model.SelectedBranchId" />
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc muốn xóa bàn này không?');">Xóa</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary" role="alert">
+                            Khu này chưa có bàn.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

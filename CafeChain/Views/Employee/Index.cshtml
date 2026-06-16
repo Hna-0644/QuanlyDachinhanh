@@ -1,0 +1,130 @@
+@model IEnumerable<CafeChain.Models.Employee>
+
+@{
+    ViewData["Title"] = "Quản lý nhân sự";
+    var branches = ViewData["Branches"] as List<CafeChain.Models.Branch>;
+}
+
+<h1>Quản lý nhân sự</h1>
+
+@if (ViewData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@ViewData["ErrorMessage"]</div>
+}
+
+@if (ViewData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@ViewData["SuccessMessage"]</div>
+}
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5>Thêm nhân sự mới</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Tên nhân viên</label>
+                    <input type="text" name="fullName" class="form-control" required />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Chi nhánh</label>
+                    <select name="branchId" class="form-control" required>
+                        <option value="">-- Chọn chi nhánh --</option>
+                        @if (branches != null)
+                        {
+                            foreach (var branch in branches)
+                            {
+                                <option value="@branch.BranchId">@branch.BranchName</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Điện thoại</label>
+                    <input type="text" name="phone" class="form-control" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Chức vụ</label>
+                    <input type="text" name="position" class="form-control" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Lương/giờ</label>
+                    <input type="number" name="salaryPerHour" class="form-control" step="0.01" required />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Tài khoản</label>
+                    <input type="text" name="username" class="form-control" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Mật khẩu</label>
+                    <input type="text" name="passwordHash" class="form-control" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Vai trò</label>
+                    <input type="text" name="role" class="form-control" />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Thêm nhân sự</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Danh sách nhân sự</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tên</th>
+                    <th>Chi nhánh</th>
+                    <th>Chức vụ</th>
+                    <th>Điện thoại</th>
+                    <th>Email</th>
+                    <th>Lương/giờ</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var employee in Model)
+                {
+                    <tr>
+                        <td>@employee.EmployeeId</td>
+                        <td>@employee.FullName</td>
+                        <td>@employee.BranchName</td>
+                        <td>@employee.Position</td>
+                        <td>@employee.Phone</td>
+                        <td>@employee.Email</td>
+                        <td>@employee.SalaryPerHour.ToString("N0")</td>
+                        <td>@employee.Username</td>
+                        <td>@employee.Role</td>
+                        <td>@(employee.Status ? "Hoạt động" : "Không hoạt động")</td>
+                        <td>
+                            <form asp-action="Delete" method="post" style="display:inline-block;">
+                                <input type="hidden" name="id" value="@employee.EmployeeId" />
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có muốn xóa nhân sự này không?');">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

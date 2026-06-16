@@ -1,0 +1,95 @@
+@{
+    ViewData["Title"] = "Import doanh thu Sapo";
+    var branches = ViewData["Branches"] as List<CafeChain.Models.Branch>;
+    var platforms = ViewData["Platforms"] as List<CafeChain.Models.Platform>;
+}
+
+<h1>Import doanh thu từ Sapo</h1>
+
+@if (ViewData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @ViewData["ErrorMessage"]
+    </div>
+}
+
+@if (ViewData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @ViewData["SuccessMessage"]
+    </div>
+}
+
+<div class="card">
+    <div class="card-header">
+        <h5>Hướng dẫn:</h5>
+        <ul>
+            <li>File Excel phải có dữ liệu doanh thu ở dòng 10.</li>
+            <li>Ngày doanh thu tại ô <strong>B10</strong>.</li>
+            <li>Tổng đơn tại ô <strong>C10</strong>.</li>
+            <li>Tổng số sản phẩm tại ô <strong>E10</strong>.</li>
+            <li>Tổng tiền tại ô <strong>H10</strong>.</li>
+            <li>Chiết khấu tại ô <strong>K10</strong>.</li>
+            <li>Doanh thu thực tại ô <strong>S10</strong>.</li>
+        </ul>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <form asp-action="Import" method="post" enctype="multipart/form-data">
+            <div class="form-group mb-3">
+                <label for="branchId" class="form-label">Chi nhánh:</label>
+                <select class="form-control" id="branchId" name="branchId" required>
+                    <option value="">-- Chọn chi nhánh --</option>
+                    @if (branches != null)
+                    {
+                        @foreach (var branch in branches)
+                        {
+                            <option value="@branch.BranchId">@branch.BranchName</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="platformId" class="form-label">Nền tảng:</label>
+                <select class="form-control" id="platformId" name="platformId" required>
+                    <option value="">-- Chọn nền tảng --</option>
+                    @if (platforms != null)
+                    {
+                        @foreach (var platform in platforms)
+                        {
+                            <option value="@platform.PlatformId">@platform.PlatformName (Chi nhánh ID: @platform.BranchId)</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="file" class="form-label">Chọn file Excel (.xlsx):</label>
+                <input type="file" class="form-control" id="file" name="file" accept=".xlsx" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Import doanh thu</button>
+            <a href="/Dashboard" class="btn btn-secondary">Quay lại</a>
+        </form>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h5>Template file doanh thu</h5>
+    </div>
+    <div class="card-body">
+        <p>Dữ liệu doanh thu cần nằm ở dòng 10 của file Excel:</p>
+        <ul>
+            <li><strong>B10</strong>: Ngày doanh thu</li>
+            <li><strong>C10</strong>: Tổng đơn</li>
+            <li><strong>E10</strong>: Tổng sản phẩm</li>
+            <li><strong>H10</strong>: Tổng tiền</li>
+            <li><strong>K10</strong>: Chiết khấu</li>
+            <li><strong>S10</strong>: Doanh thu thực</li>
+        </ul>
+    </div>
+</div>
